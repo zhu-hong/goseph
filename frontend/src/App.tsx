@@ -210,7 +210,7 @@ export function App() {
           let center = Math.ceil(chunk.size / 2)
           chunksForHash.push(chunk.slice(0, 1024 * 2, file.type))
           chunksForHash.push(chunk.slice(center - 1024, center + 1024, file.type))
-          chunksForHash.push(chunk.slice(chunk.size - 1024 * 2, chunk.length, file.type))
+          chunksForHash.push(chunk.slice(chunk.size - 1024 * 2, chunk.size, file.type))
         }
       }
   
