@@ -7,6 +7,16 @@ import nested from 'postcss-nested'
 // https://vitejs.dev/config/
 export default defineConfig({
   base: './',
+  server: {
+    // Wails loads the page from wails://wails.localhost:34115, so Vite would
+    // otherwise derive ws://wails.localhost:34115 for HMR. WKWebView's ATS
+    // blocks that insecure WebSocket; use localhost, which the Wails dev
+    // server proxies to Vite.
+    hmr: {
+      host: 'localhost',
+      protocol: 'ws',
+    },
+  },
   plugins: [
     react(),
     unocss(),
