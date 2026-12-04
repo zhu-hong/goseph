@@ -79,7 +79,7 @@ export const ChatInput: FC<ChatInputProps> = ({ onSend, filesChannel }) => {
         ref={inputRef}
         className='chat-text-input flex-auto bg-transparent h-full pl-4 rounded-lg border border-transparent focus:(outline-none)'
         enterKeyHint='send'
-        placeholder='👍🫲'
+        placeholder='🤓👆'
         title='text'
         autoComplete='off'
         aria-autocomplete='none'
@@ -96,7 +96,7 @@ export const ChatInput: FC<ChatInputProps> = ({ onSend, filesChannel }) => {
       type='file'
       disabled={wsState !== WebSocketState.Open} onChange={onFileChange}
       className='hidden'
-      placeholder='👍🫲'
+      placeholder='🤓👆'
       title='file'
       multiple={true}
     />
