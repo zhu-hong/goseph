@@ -7,6 +7,7 @@ import { WsState } from './components/WsState'
 import { LocalAddr } from './components/LocalAddr'
 import { useTaskStore, useWsStore } from './store'
 import { genFileMsg, mergeFile, hasher, checkFile, uploadFile, genId, throttle } from '@/utils'
+import { genTxtName, isTextOverLimit } from '@/utils/msgLimit'
 import { createRunhub } from './utils/runhub'
 import pLimit from 'p-limit'
 import { CHUNK_SIZE } from '@/const'
@@ -96,26 +97,38 @@ export function App() {
   function sendMessage(message: Message) {
     if(wsState !== WebSocketState.Open) return
 
+    if(isTextOverLimit(message)) {
+      enqueueFileUpload(new File([message.value], `${genTxtName(message.value)}.txt`, { type: 'text/plain' }))
+      return
+    }
+
     ws!.send(JSON.stringify(message))
   }
 
-  function filesChannel(files: FileList) {
-    Array.from(files!).forEach(async (file) => {
-      const taskId = genId()
-      saveTask({
-        id: taskId,
-        name: file.name,
-        size: file.size,
-        progress: 0,
-        state: TaskState.WAITING,
-        fileType: file.type,
-      })
+  // 统一的文件发送入口：登记 WAITING 任务后进并发队列，与普通发文件行为一致
+  function enqueueFileUpload(file: File) {
+    const taskId = genId()
+
+    saveTask({
+      id: taskId,
+      name: file.name,
+      size: file.size,
+      progress: 0,
+      state: TaskState.WAITING,
+      fileType: file.type,
+    })
+
+    enqueue(async () => {
       if(file.size <= CHUNK_SIZE) {
-        enqueue(async () => await uploadSingleFile(file, taskId))
+        await uploadSingleFile(file, taskId)
       } else {
-        enqueue(async () => await uploadSplitFile(file, taskId))
+        await uploadSplitFile(file, taskId)
       }
     })
+  }
+
+  function filesChannel(files: FileList) {
+    Array.from(files!).forEach((file) => enqueueFileUpload(file))
   }
 
   async function uploadSingleFile(file: File, id: string) {
