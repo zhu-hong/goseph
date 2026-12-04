@@ -83,7 +83,6 @@ export const ChatInput: FC<ChatInputProps> = ({ onSend, filesChannel }) => {
         title='text'
         autoComplete='off'
         aria-autocomplete='none'
-        maxLength={464}
         onPaste={(e) => onPaste(e)}
       />
       <button disabled={disabled} title='发送' type='submit' className='flex-none w-38px h-38px rounded-full grid place-items-center transition  mx-1 text-gray-400 not-disabled:hover:(text-rose-400 bg-white dark:bg-black)'>
