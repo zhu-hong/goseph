@@ -4,6 +4,7 @@ import (
 	"context"
 	"embed"
 	"log"
+	goruntime "runtime"
 
 	"github.com/gin-gonic/gin"
 	"github.com/wailsapp/wails/v2"
@@ -38,6 +39,9 @@ func main() {
 		Height:    768,
 		MinWidth:  375,
 		MinHeight: 667,
+		// Windows 使用无边框窗口 + 前端自绘标题栏，避免 Win10 毛玻璃下标题栏黑块；
+		// macOS 保持原生标题栏。
+		Frameless: goruntime.GOOS == "windows",
 		Bind: []interface{}{
 			app,
 		},

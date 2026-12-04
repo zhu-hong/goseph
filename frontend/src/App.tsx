@@ -13,6 +13,7 @@ import { CHUNK_SIZE } from '@/const'
 import { Tasks } from './components/Tasks'
 import { CanceledError, type AxiosProgressEvent } from 'axios'
 import { CacheDir } from './components/CacheDir'
+import { WindowTitleBar } from './components/WindowTitleBar'
 
 const enqueue = createRunhub()
 
@@ -22,6 +23,9 @@ let delayCloseState: unknown = null
 export function App() {
   const { wsState, setWsState, pushMessages } = useWsStore()
   const saveTask = useTaskStore((state) => state.save)
+
+  // Windows 构建为无边框窗口，需要自绘标题栏；macOS 保持原生标题栏。
+  const isWindows = inWails && navigator.userAgent.includes('Windows')
 
   const onMessage = (e: MessageEvent) => {
     try {
@@ -308,9 +312,11 @@ export function App() {
   }
 
   return <div
-    className='w-full h-full overflow-hidden mx-auto'
+    className={['w-full h-full overflow-hidden mx-auto', isWindows ? 'pt-36px nodrag' : ''].join(' ')}
   >
-    <div className='fixed top-0 right-0 flex items-center z-20'>
+    {isWindows && <WindowTitleBar />}
+
+    <div className={['fixed right-0 flex items-center z-20', isWindows ? 'top-36px' : 'top-0'].join(' ')}>
       <CacheDir />
       <LocalAddr />
       <Tasks />
