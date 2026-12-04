@@ -7,6 +7,7 @@ import { WsState } from './components/WsState'
 import { LocalAddr } from './components/LocalAddr'
 import { useTaskStore, useWsStore } from './store'
 import { genFileMsg, mergeFile, hasher, checkFile, uploadFile, genId, throttle } from '@/utils'
+import { genTxtName, isTextOverLimit } from '@/utils/msgLimit'
 import { createRunhub } from './utils/runhub'
 import pLimit from 'p-limit'
 import { CHUNK_SIZE } from '@/const'
@@ -95,6 +96,14 @@ export function App() {
 
   function sendMessage(message: Message) {
     if(wsState !== WebSocketState.Open) return
+
+    if(isTextOverLimit(message)) {
+      uploadSingleFile(
+        new File([message.value], `${genTxtName(message.value)}.txt`, { type: 'text/plain' }),
+        genId(),
+      )
+      return
+    }
 
     ws!.send(JSON.stringify(message))
   }
