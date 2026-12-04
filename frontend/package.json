@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "test": "vitest run"
+    "preview": "vite preview"
   },
   "dependencies": {
     "axios": "1.6.7",
@@ -30,8 +29,6 @@
     "@vitejs/plugin-react": "4.2.1",
     "postcss": "8.4.33",
     "postcss-nested": "6.0.1",
-    "typescript": "5.3.3",
-    "vite": "5.0.12",
-    "vitest": "3.2.4"
+    "vite": "5.0.12"
   }
 }
