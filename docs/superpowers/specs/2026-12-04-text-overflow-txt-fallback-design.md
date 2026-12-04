@@ -27,7 +27,7 @@
 ## 已定的做法（用户确认）
 
 - **判定点**：`App.tsx` 的 `sendMessage` 统一入口（覆盖 ChatInput 提交与聊天区拖拽文本）。`new TextEncoder().encode(JSON.stringify(message)).length > 480`（512 留 32 字节余量）即触发转 txt。
-- **txt 构造**：`new File([text], name + '.txt', { type: 'text/plain' })`；`name` = 文本前 100 字符、换行/回车替换为空格（防止 `tip` 再超限：100 中文 ≈ 300 字节 + 外壳 110 ≈ 410 < 480）。
+- **txt 构造**：`new File([text], name + '.txt', { type: 'text/plain' })`；`name` = 文本前 15 个字符、换行/回车替换为空格（15 字符最坏 60 字节，无再超限风险）；文本全为空白时兜底名 `message.txt`。
 - **上传**：走 `uploadSingleFile(file, genId())`，Tasks 中出现 HASHING→UPLOADING→SUCCESS 任务，与普通发文件一致；重复文本命中 checkFile 秒传。
 - **接收侧**：零改动，对方收到普通 file 消息。
 - 改动范围：仅 `App.tsx` 的 `sendMessage` 加判定分支（约 10 行 + 工具函数），不动 ChatInput、不动后端。
