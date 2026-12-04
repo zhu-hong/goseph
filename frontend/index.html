@@ -13,7 +13,7 @@
         Object.defineProperty(win, 'inWails', {
           value: win.wails !== undefined,
         })
-        if(win.inWails && navigator.userAgent.includes('Mac')){
+        if(win.inWails){
           document.body.className = ''
         }
       })(window)
