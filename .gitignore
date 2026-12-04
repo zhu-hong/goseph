@@ -28,3 +28,6 @@ yarn.lock
 *.njsproj
 *.sln
 *.sw?
+
+# 本地 worktree 目录
+.worktrees/
